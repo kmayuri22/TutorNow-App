@@ -277,8 +277,38 @@ class VideoSession(Base):
 
 
 # ─────────────────────────────────────────────
-# AI Learning Assistant – Chat History
+# RAG Knowledge Base – Persistent Storage
 # ─────────────────────────────────────────────
+
+class RAGDocument(Base):
+    """Stores metadata for each PDF uploaded to the RAG knowledge base."""
+    __tablename__ = "rag_documents"
+
+    id            = Column(String(64),  primary_key=True)          # uuid hex
+    subject       = Column(String(100), nullable=False, index=True)
+    document_name = Column(String(255), nullable=False)
+    uploaded_by   = Column(String(255), nullable=False)
+    chunk_count   = Column(Integer,     nullable=False, default=0)
+    created_at    = Column(DateTime,    default=datetime.datetime.utcnow)
+
+    # Relationship
+    chunks = relationship("RAGChunk", back_populates="document", cascade="all, delete-orphan")
+
+
+class RAGChunk(Base):
+    """Stores individual text chunks extracted from uploaded PDFs."""
+    __tablename__ = "rag_chunks"
+
+    id            = Column(String(80),  primary_key=True)           # "{doc_id}_{index}"
+    doc_id        = Column(String(64),  ForeignKey("rag_documents.id", ondelete="CASCADE"), nullable=False, index=True)
+    subject       = Column(String(100), nullable=False, index=True)
+    document_name = Column(String(255), nullable=False)
+    text          = Column(Text,        nullable=False)
+    chunk_index   = Column(Integer,     nullable=False, default=0)
+
+    # Relationship
+    document = relationship("RAGDocument", back_populates="chunks")
+
 
 class AIChatMessage(Base):
     """Stores each message in a student's AI learning assistant conversation."""
