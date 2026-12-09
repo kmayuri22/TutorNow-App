@@ -53,6 +53,7 @@ def ensure_rag_seeded():
         # ── Embedded study content (key topics per subject) ───────────────
         STUDY_CONTENT = {
             "Mathematics": """
+Mathematics is the study of numbers equations and logical reasoning.
 Chapter 1: Algebra. A linear equation has the form ax + b = 0. Solution: x = -b/a.
 A quadratic equation has the form ax squared plus bx plus c equals zero.
 The quadratic formula is x equals negative b plus or minus square root of b squared minus 4ac divided by 2a.
@@ -78,6 +79,7 @@ Probability: P of A equals favorable outcomes divided by total outcomes. Range i
             """,
 
             "Physics": """
+Physics is the science of matter energy and their interactions.
 Chapter 1: Newton's Laws of Motion.
 Newton's First Law: A body stays at rest or uniform motion unless acted on by external force. This is inertia.
 Newton's Second Law: F equals m times a. Force equals mass times acceleration. Unit is Newton. 1 Newton equals 1 kg m per s squared.
@@ -104,6 +106,7 @@ Parallel resistance: 1 over R equals 1 over R1 plus 1 over R2.
             """,
 
             "Chemistry": """
+Chemistry is the science of matter its properties and reactions.
 Chapter 1: Atomic Structure. Atom has nucleus with protons and neutrons, electrons in shells.
 Atomic number equals number of protons. Mass number equals protons plus neutrons.
 Electron shells fill as 2 8 18 32. Carbon Z equals 6 configuration is 2 4. Sodium Z equals 11 is 2 8 1.
@@ -133,6 +136,7 @@ Functional groups: Alcohol OH, Aldehyde CHO, Ketone C equals O, Carboxylic acid 
             """,
 
             "Computer Science": """
+Computer Science is the study of computation algorithms and programming.
 Chapter 1: Computer Basics. CPU has ALU for calculations and CU control unit.
 RAM is volatile temporary memory. ROM is non-volatile firmware. Cache is fast memory near CPU.
 Secondary storage: HDD SSD permanent storage.
@@ -162,6 +166,7 @@ Normalisation: 1NF atomic values no repeating. 2NF no partial dependency. 3NF no
             """,
 
             "Java": """
+Java is an object oriented programming language used for building applications.
 Chapter 1: Java Introduction. Java is object-oriented platform-independent language.
 Java programs compile to bytecode running on JVM Java Virtual Machine. Write once run anywhere.
 Data types: int long float double char boolean byte short are primitive types.
@@ -190,6 +195,7 @@ Iterator is used to traverse collections.
             """,
 
             "Python": """
+Python is a high-level interpreted programming language known for simplicity.
 Chapter 1: Python Basics. Python is high-level interpreted dynamically typed language.
 Variables: x equals 10 integer. y equals 3.14 float. name equals string. flag equals boolean True False.
 String methods: upper lower replace len split join. Slicing s colon 5 gets first 5 characters.
@@ -223,6 +229,7 @@ try except handles exceptions. ValueError ZeroDivisionError FileNotFoundError co
             """,
 
             "C Programming": """
+C programming is a general purpose procedural language used for system programming.
 Chapter 1: C Introduction. C is general purpose procedural language by Dennis Ritchie.
 Fast low-level memory access. Foundation of modern languages. Used in system programming.
 Basic structure: include stdio.h then int main with printf and return 0.
@@ -256,6 +263,7 @@ FILE pointer fp equals fopen filename mode. Modes: r read w write a append.
             """,
 
             "Data Structures": """
+Data structures are ways of organising and storing data for efficient access and modification.
 Chapter 1: Arrays. Collection of elements same type contiguous memory.
 Access O1 constant time. Search unsorted On linear. Search sorted O log n binary search.
 Insertion at end O1. Insertion at beginning On. Deletion On.

@@ -65,7 +65,13 @@ def tokenize(text: str) -> List[str]:
 
 
 def stem(word: str) -> str:
-    """Very lightweight stemmer — strips common suffixes for better matching."""
+    """Lightweight stemmer — strips common suffixes for better matching.
+    Excludes subject names (physics, mathematics etc.) from stemming."""
+    # Never stem these — they are exact subject keywords
+    NO_STEM = {"physics", "mathematics", "chemistry", "biology", "economics",
+               "graphics", "statistics", "dynamics", "mechanics", "electronics"}
+    if word in NO_STEM:
+        return word
     for suffix in ("ing", "tion", "ions", "ings", "ed", "er", "ers", "ly", "ies", "es", "s"):
         if len(word) > len(suffix) + 3 and word.endswith(suffix):
             return word[: -len(suffix)]
