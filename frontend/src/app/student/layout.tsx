@@ -6,17 +6,16 @@ import { useStore } from "@/store/useStore";
 import Link from "next/link";
 import api from "@/services/api";
 import {
-  User, LayoutDashboard, Calendar, CreditCard,
-  Settings, LogOut, Loader2, BookOpen, BrainCircuit, Library
+  User, LayoutDashboard,
+  LogOut, Loader2, BookOpen, BrainCircuit
 } from "lucide-react";
 
 // Bottom nav items for mobile
 const MOBILE_NAV = [
-  { href: "/student/dashboard",      label: "Dashboard",  icon: LayoutDashboard, color: "text-primary-500"  },
-  { href: "/student/tutors",         label: "Find Tutors", icon: BookOpen,        color: "text-indigo-500"  },
-  { href: "/student/ai-assistant",   label: "AI Tutor",    icon: BrainCircuit,    color: "text-purple-500"  },
-  { href: "/student/rag-assistant",  label: "Study KB",    icon: Library,         color: "text-teal-500"    },
-  { href: "/student/profile",        label: "Profile",     icon: User,            color: "text-slate-400"   },
+  { href: "/student/dashboard",     label: "Dashboard",  icon: LayoutDashboard, color: "text-primary-500" },
+  { href: "/student/tutors",        label: "Find Tutors", icon: BookOpen,        color: "text-indigo-500"  },
+  { href: "/student/rag-assistant", label: "AI Assistant", icon: BrainCircuit,  color: "text-purple-500"  },
+  { href: "/student/profile",       label: "Profile",     icon: User,            color: "text-slate-400"   },
 ];
 
 export default function StudentLayout({ children }: { children: React.ReactNode }) {
@@ -75,13 +74,9 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
             <BookOpen className="h-4 w-4 text-indigo-500" />
             Find Tutors
           </Link>
-          <Link href="/student/ai-assistant" className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold transition">
+          <Link href="/student/rag-assistant" className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold transition">
             <BrainCircuit className="h-4 w-4 text-purple-500" />
             AI Learning Assistant
-          </Link>
-          <Link href="/student/rag-assistant" className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold transition">
-            <Library className="h-4 w-4 text-teal-500" />
-            Study Knowledge Base
           </Link>
           <Link href="/student/profile" className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold transition">
             <User className="h-4 w-4 text-slate-400" />
@@ -102,7 +97,6 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
 
       {/* ── Main Content ─────────────────────────────────── */}
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
-        {/* Extra bottom padding on mobile so content isn't hidden behind the nav bar */}
         <main className="p-4 sm:p-8 max-w-6xl w-full mx-auto pb-24 md:pb-8">
           {children}
         </main>
@@ -125,7 +119,6 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
               >
                 <div className={`relative ${isActive ? "scale-110" : ""} transition-transform`}>
                   <Icon className={`h-5 w-5 ${isActive ? "text-purple-600 dark:text-purple-400" : color}`} />
-                  {/* Active indicator dot */}
                   {isActive && (
                     <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-purple-600 dark:bg-purple-400" />
                   )}

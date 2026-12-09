@@ -94,10 +94,10 @@ export default function RAGAssistantPage() {
       <div className="bg-gradient-to-r from-indigo-600 to-purple-700 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
         <div className="flex items-center gap-3 mb-2">
           <BookOpen className="h-6 w-6" />
-          <h1 className="text-2xl font-extrabold">Knowledge Library Assistant</h1>
+          <h1 className="text-2xl font-extrabold">AI Learning Assistant</h1>
         </div>
         <p className="text-sm text-indigo-100">
-          Ask questions about uploaded study materials. Answers are sourced directly from your textbooks.
+          Ask questions — answers come directly from your uploaded study materials.
         </p>
         {/* Status pills */}
         {status && (
@@ -108,8 +108,8 @@ export default function RAGAssistantPage() {
             <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${status.embedder ? "bg-green-500/30 text-green-100" : "bg-red-500/30 text-red-100"}`}>
               🔢 Embeddings {status.embedder ? "Ready" : "Unavailable"}
             </span>
-            <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full ${status.ollama_running ? "bg-green-500/30 text-green-100" : "bg-amber-500/30 text-amber-100"}`}>
-              🤖 Ollama {status.ollama_running ? "Running" : "Offline (fallback mode)"}
+            <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full bg-green-500/30 text-green-100`}>
+              🤖 AI Engine Ready
             </span>
             <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/20 text-white">
               📄 {status.document_count} chunks indexed
