@@ -78,8 +78,9 @@ def tf_idf_score(query_tokens: List[str], chunk_text_str: str, all_texts: List[s
 
 
 
-# Minimum TF-IDF score — raised to prevent weak/unrelated matches
-MIN_RELEVANCE_SCORE = 0.25
+# Minimum TF-IDF score — kept low because chunks are large (400 words)
+# The meaningful keyword check below is the primary guard against irrelevant answers
+MIN_RELEVANCE_SCORE = 0.05
 
 # A question must share at least this many meaningful (non-stopword) tokens
 # with the retrieved chunk — avoids matching purely on "what", "is", "the" etc.
@@ -118,12 +119,20 @@ def retrieve_from_db(question: str, subject: Optional[str],
         score = tf_idf_score(query_tokens, c.text, all_texts)
         if score < MIN_RELEVANCE_SCORE:
             continue
-        # Require at least ONE meaningful query keyword to appear in the chunk
-        # For short questions (<=3 meaningful tokens), require ALL of them to match
+        # PRIMARY GUARD: ALL meaningful keywords from the question must
+        # appear in the chunk. This prevents "chatgpt" matching a maths chunk
+        # because "chatgpt" simply does not appear in any study material.
         chunk_tokens = set(tokenize(c.text))
-        keyword_hits = q_meaningful & chunk_tokens
-        required_hits = 1 if len(q_meaningful) > 3 else len(q_meaningful)
-        if len(keyword_hits) < max(1, required_hits):
+        # For short queries (1-2 meaningful words): all must match
+        # For longer queries (3+ meaningful words): at least half must match
+        if len(q_meaningful) == 0:
+            continue
+        if len(q_meaningful) <= 2:
+            required = len(q_meaningful)   # all must match
+        else:
+            required = max(2, len(q_meaningful) // 2)  # at least half
+        keyword_hits = len(q_meaningful & chunk_tokens)
+        if keyword_hits < required:
             continue
         scored.append((score, c))
 
