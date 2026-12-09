@@ -64,6 +64,18 @@ def tokenize(text: str) -> List[str]:
     return re.findall(r"\b[a-z0-9]+\b", text.lower())
 
 
+def stem(word: str) -> str:
+    """Very lightweight stemmer — strips common suffixes for better matching."""
+    for suffix in ("ing", "tion", "ions", "ings", "ed", "er", "ers", "ly", "ies", "es", "s"):
+        if len(word) > len(suffix) + 3 and word.endswith(suffix):
+            return word[: -len(suffix)]
+    return word
+
+
+def stem_tokens(tokens: List[str]) -> set:
+    return {stem(t) for t in tokens}
+
+
 def tf_idf_score(query_tokens: List[str], chunk_text_str: str, all_texts: List[str]) -> float:
     ct = tokenize(chunk_text_str)
     if not ct:
@@ -113,26 +125,20 @@ def retrieve_from_db(question: str, subject: Optional[str],
     all_texts    = [c.text for c in pool]
     query_tokens = tokenize(question)
     q_meaningful = set(meaningful_tokens(question))
+    q_stemmed    = stem_tokens(q_meaningful)   # stemmed version for fuzzy match
 
     scored = []
     for c in pool:
         score = tf_idf_score(query_tokens, c.text, all_texts)
         if score < MIN_RELEVANCE_SCORE:
             continue
-        # PRIMARY GUARD: ALL meaningful keywords from the question must
-        # appear in the chunk. This prevents "chatgpt" matching a maths chunk
-        # because "chatgpt" simply does not appear in any study material.
-        chunk_tokens = set(tokenize(c.text))
-        # For short queries (1-2 meaningful words): all must match
-        # For longer queries (3+ meaningful words): at least half must match
-        if len(q_meaningful) == 0:
+        # Match using stemmed tokens so "newtons"→"newton", "sorting"→"sort" etc.
+        chunk_stemmed = stem_tokens(tokenize(c.text))
+        keyword_hits  = len(q_stemmed & chunk_stemmed)
+        if len(q_stemmed) == 0:
             continue
-        if len(q_meaningful) <= 2:
-            required = max(1, len(q_meaningful) - 1)  # at least 1 of 1-2 keywords
-        else:
-            required = max(2, len(q_meaningful) // 2)  # at least half
-        keyword_hits = len(q_meaningful & chunk_tokens)
-        if keyword_hits < required:
+        # Require at least 1 stemmed keyword to match
+        if keyword_hits < 1:
             continue
         scored.append((score, c))
 
