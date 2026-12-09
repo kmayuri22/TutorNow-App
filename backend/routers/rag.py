@@ -45,7 +45,7 @@ def extract_text_from_pdf(path: str) -> str:
         raise HTTPException(400, f"PDF extraction failed: {e}")
 
 
-def chunk_text(text: str, chunk_size: int = 400, overlap: int = 80) -> List[str]:
+def chunk_text(text: str, chunk_size: int = 150, overlap: int = 30) -> List[str]:
     words = text.split()
     chunks, start = [], 0
     while start < len(words):
