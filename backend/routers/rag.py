@@ -128,7 +128,7 @@ def retrieve_from_db(question: str, subject: Optional[str],
         if len(q_meaningful) == 0:
             continue
         if len(q_meaningful) <= 2:
-            required = len(q_meaningful)   # all must match
+            required = max(1, len(q_meaningful) - 1)  # at least 1 of 1-2 keywords
         else:
             required = max(2, len(q_meaningful) // 2)  # at least half
         keyword_hits = len(q_meaningful & chunk_tokens)
