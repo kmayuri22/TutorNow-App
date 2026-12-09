@@ -285,12 +285,12 @@ Tree traversals: Inorder left root right gives sorted order for BST.
 Preorder root left right used for copying tree.
 Postorder left right root used for deleting tree.
 
-Chapter 6: Sorting Algorithms.
-Bubble sort On squared comparison based. Compare adjacent swap if out of order.
-Quick sort On log n average. Choose pivot partition array recursively sort halves.
-Merge sort On log n always. Divide array merge sorted halves. Requires On extra space.
-Insertion sort On squared. Build sorted array one element at a time.
-Selection sort On squared. Find minimum element place in correct position.
+Chapter 6: Sorting Algorithms. Bubble sort On squared. Quick sort On log n. Merge sort On log n.
+Sorting: compare adjacent elements swap if out of order bubble sort.
+Quick sort On log n average. Choose pivot partition array recursively sort left right halves.
+Merge sort On log n always divide array merge sorted halves requires On extra space.
+Insertion sort On squared build sorted array one element at a time.
+Selection sort On squared find minimum element place in correct position.
 
 Chapter 7: Hashing. Hash table stores key value pairs. Hash function maps key to index.
 Ideal time O1 for insert delete search. Collision: two keys map to same index.
